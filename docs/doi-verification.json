@@ -1,0 +1,64 @@
+{
+  "checkedUtc": "2026-12-21T12:43:40.987746+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9058",
+      "crossrefDoi": "10.17487/rfc9058",
+      "title": "Multilinear Galois Mode (MGM)",
+      "authors": [
+        "V. Nozdrunov",
+        "V. Shishkin",
+        "E. Griboedova"
+      ],
+      "year": 2021,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9058",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9058",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9058.txt",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and official-source searches; no catalog identity assigned.",
+      "editors": [
+        "S. Smyshlyaev"
+      ],
+      "bylineNote": "Official editor retained separately; Crossref author metadata omits this editor.",
+      "citation": "S. Smyshlyaev (ed.), V. Nozdrunov, V. Shishkin, E. Griboedova. Multilinear Galois Mode (MGM). RFC 9058, 2021."
+    },
+    {
+      "doi": "10.17487/RFC8891",
+      "crossrefDoi": "10.17487/rfc8891",
+      "title": "GOST R 34.12-2015: Block Cipher \"Magma\"",
+      "authors": [
+        "D. Baryshkov"
+      ],
+      "year": 2020,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8891",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8891",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8891.txt",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and official-source searches; no catalog identity assigned.",
+      "editors": [
+        "V. Dolmatov"
+      ],
+      "bylineNote": "Official editor retained separately; Crossref author metadata omits this editor.",
+      "citation": "V. Dolmatov (ed.), D. Baryshkov. GOST R 34.12-2015: Block Cipher \"Magma\". RFC 8891, 2020."
+    },
+    {
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim",
+      "doi": "10.17487/RFC7801",
+      "crossrefDoi": "10.17487/rfc7801",
+      "title": "GOST R 34.12-2015: Block Cipher \"Kuznyechik\"",
+      "authors": [],
+      "editors": [
+        "V. Dolmatov"
+      ],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc7801",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7801"
+    }
+  ]
+}

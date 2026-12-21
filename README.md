@@ -116,3 +116,15 @@ The deploy workflow runs the unit tests, the build, the WCAG gate and the claims
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **MGM specification.** S. Smyshlyaev (ed.), V. Nozdrunov, V. Shishkin, E. Griboedova. Multilinear Galois Mode (MGM). RFC 9058, 2021. [doi:10.17487/RFC9058](https://doi.org/10.17487/RFC9058). The defining mode-of-operation specification for the intermediate-value walkthrough.
+- **Magma block cipher.** V. Dolmatov (ed.), D. Baryshkov. GOST R 34.12-2015: Block Cipher "Magma". RFC 8891, 2020. [doi:10.17487/RFC8891](https://doi.org/10.17487/RFC8891). The 64-bit block cipher used by the MGM profile.
+- **Kuznyechik block cipher.** V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher "Kuznyechik". RFC 7801, 2016. [doi:10.17487/RFC7801](https://doi.org/10.17487/RFC7801). The 128-bit block cipher used by the MGM profile.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
