@@ -158,6 +158,51 @@ ul.plain { padding-left: 1.2rem; }
 
 @media (prefers-reduced-motion: no-preference) { button { transition: border-color .15s; } }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout {
+  margin: 0 0 1.4rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background-color: var(--surface);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #120c2b;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #273141;
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: #15291f;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2a2414;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: #2d1a1c;
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+  margin: 0 0 1.4rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  /* The sticky top bar must not cover the panel's heading when a link scrolls to it. */
+  scroll-margin-top: 5rem;
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

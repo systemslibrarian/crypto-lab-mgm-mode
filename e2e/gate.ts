@@ -400,7 +400,8 @@ export async function scan(page: Page, label: string): Promise<void> {
  * focused; each tamper and its rejection; a refused input; the restored and
  * verified message; Kuznyechik; the coefficient walk partly and fully folded;
  * the RFC comparison; nonce reuse and its control; the limits slider at both
- * ends; the S-box swap, a no-op swap and the restore; hover and focus.
+ * ends; the S-box swap, a no-op swap and the restore; the Challenge after a
+ * finished batch and after a stopped run; hover and focus.
  * Every wait is on a real DOM signal, never a fixed timeout.
  */
 export async function driveAllStates(page: Page, label: string): Promise<void> {
@@ -492,6 +493,18 @@ export async function driveAllStates(page: Page, label: string): Promise<void> {
   await scanAt('S-box: an entry swapped with itself, refused as a no-op');
   await page.getByRole('button', { name: 'Restore param-Z' }).click();
   await expect(page.locator('#sb-table-body td.swapped')).toHaveCount(0);
+
+  // ── The Challenge: every folded part open, a finished batch and a stopped run ──
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: the worked program, a finished batch');
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run stopped on an error');
 
   // ── Hover and focus ─────────────────────────────────────────────────────
   await page.getByRole('button', { name: 'Seal with MGM' }).hover();

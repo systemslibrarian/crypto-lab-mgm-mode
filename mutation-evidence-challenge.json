@@ -1,0 +1,358 @@
+{
+  "recordedAt": "2026-12-22T05:58:05.171Z",
+  "testFile": "src/challenge/reused-icn.test.ts",
+  "sourceSha256": "8ed0aa2e0e37cfb190a4ba4ed6d88ba1ad10784997a9ef258eaa79d0e24c9768",
+  "baselineArtifactSha256": "52e1c5c7f96d4e9b0e114874db128988bb5cb913982ea5074650477f1f17e2dc",
+  "restoredArtifactSha256": "52e1c5c7f96d4e9b0e114874db128988bb5cb913982ea5074650477f1f17e2dc",
+  "mutations": [
+    {
+      "name": "a longer answer counts as the right length",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "5401fabd0b1c3efdc8fa8dcf30e59ab5f9119b0d427b5ae42aa2fe7d607f9332",
+      "failedTest": "needs the right length and every byte right, each on its own"
+    },
+    {
+      "name": "one wrong byte is forgiven",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "544ee7d5508ef408511da28c3fd5c1472345c2861069da4e18b90f39aa56ae2b",
+      "failedTest": "needs the right length and every byte right, each on its own"
+    },
+    {
+      "name": "the length is dropped from the win",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "b19950873e3f0cd87a5c9cbac1b85f09aa61ea0ef4d4323adfc4f1971aadfd89",
+      "failedTest": "needs the right length and every byte right, each on its own"
+    },
+    {
+      "name": "every byte right is dropped from the win",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "e23723ee9594db4f22894a7cc2c3a5f0f096da7c9b0a0b51949d9027146414b6",
+      "failedTest": "needs the right length and every byte right, each on its own"
+    },
+    {
+      "name": "the first byte is never counted",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "6fe871ccc2f7f3b98f7baa02459cd664b786619781d51de33c4073d1d5647f43",
+      "failedTest": "needs the right length and every byte right, each on its own"
+    },
+    {
+      "name": "the judge reads a known record instead of the secret one",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8fd365cbfdeca7a217435d9d1ff2d9dfdc9ea4a916f924865d560a60ed0e7680",
+      "failedTest": "needs the right length and every byte right, each on its own"
+    },
+    {
+      "name": "the receiver’s refusal is ignored",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "380a3b5fc1fd6a7a745afec7233381b8d3d372a971ad94ba5c8354dcc4bbf184",
+      "failedTest": "seals the fixture records exactly as RFC 9058 and an independent Magma do"
+    },
+    {
+      "name": "every answer wins the game",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8ab2dc982b741ef0bcda67c80b0d3b73665f8804444dec665024df91894e244e",
+      "failedTest": "is won by the ICN match in fresh games, never by the control or against fresh ICNs"
+    },
+    {
+      "name": "every record counts as verified",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "7b0535966c7bbceaf70f72ce0d5257d5eec136b3182e26d93349e678457a414c",
+      "failedTest": "seals the fixture records exactly as RFC 9058 and an independent Magma do"
+    },
+    {
+      "name": "info() points at the wrong record",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "17807a54ce8f315d07ea59b7eb853bdc18461275f8de8354e19c037ecc7dd8eb",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the key is disclosed",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "14881239cb59ebcbffc0d03a00e7e5a4ff87fe77dbec0e2118b06e9d2f03ca91",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the ICNs are withheld",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "c1f863783df6bfa07e8a080ae10c1bd97b6a398d203477b402f0d8a5be640baf",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the associated data is withheld",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "493d533f0d153c3e1e7fb77f3b31aa1eda2b41f60384b4c8f8a66a94b5371947",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the plaintext is sent in place of the ciphertext",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "0d7f56ab691af22d98b4d2903a270a638d4af0b60c1c72289ec80fc4f8265e42",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the view shares the game’s own ciphertext",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "10c520152ed482faddf4f73dcecaf13ef924c3e0615c4212ef0052cf9c9d13a4",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the tags are withheld",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "7f3612d491dfe7d8a2991d3fd757053037837a9f80fa998c41ee38b6a1eba8ed",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the secret plaintext is disclosed",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "143e207ce19b46ee1121ad857ad8f2beb495e02fd1266d80719b71e44e54e2ad",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the known plaintexts are withheld",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "89f3063ae45875f8f916ece3050a6c8810a3d51ec458391b425bc7d6d28e89fd",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "cd16eee1ab9bdde4ca599f6ff276fad3bc331fc8ff5e6821fc55b73b6c59fb8d",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "c15e5011a8a935a9fdb9328e6b67ae421d09bbecf392837d4bfa014c6670e32a",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts a list with something in it",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "fd6af928f1c9fdc35042864f834ae5678f237eb5bdec09812d3a1b768ae1203e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() reads any argument as a list",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "e0598fa696ae56475183b700f8462f597c8b697573d8bbebfd522faeb26d925e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "text is quietly turned into bytes",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "91a20b97129b3131aa47937ba5d6a6c6475a273aceaa2dc191f87992d476c920",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a list is quietly turned into bytes",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "1a92cdac26f4566e2a384d25537d6058d055dcdb36e7665ef04b8ee9c50983ae",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "any other value counts as an empty answer",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "18e5a2395a811d7ac880d18a54857a0aa28cac3a59f528fdac6e4cab9a8e47d2",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "every game has the same key",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "029e0fc41beb564b865892ebf7a835e6f923d21cb4421b69e4c38bdab94c652b",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "only the first byte of the key is new",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "c069735b249ae95a1b6184a3275239df22df2706cd4cfb779d8605134036e3cd",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "only the first byte of an ICN is new",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "2c3ded5ed09e8b950d04bd2b290978e7e511b0f234e0e7e8b1a23a10abdafb7c",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the amounts come from a small range",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "70b4bcbe28c5ea40fd4eb3d37872b45a6f1902e570e4abc531cc7e9abce58074",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the account numbers use two digits only",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "094ffd41e7eb97d7b063ebb6caebc1e1416640a0d1a61fde557fc005c9c875a6",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the references use eight characters only",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8eb6b521d47837c390cb4afb5903832d8a87ebdbd1d7afd1390a4c7662e0e633",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the positions never change",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "08d04712b7a1f511b7e086d75d1e681ab09c1bd1b3f4fef93d0d4133e2c3d084",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the top bit of an ICN is not cleared",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "071b1509a5addf30d2f0fb3f34cd686e7c2e6daed0826c837d693ba12bc531a1",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "a repeated ICN draw is kept",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "025a87f31fda4f847d47d27d449ee4c3b00d5880c9f74f92dd7df9b4e351c824",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the reference alphabet changes",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "a2c2ade9f09ce04e60d44a82f5919c6af775a0f546608e777673754c9a0b074a",
+      "failedTest": "pins the constants and what info() discloses"
+    },
+    {
+      "name": "every secret has the same amount",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "a1cac188bcb0fac7e2545bc658ea5cc3bdd0e4fdb6d570c66790dca7a13a7cd3",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "every secret has the same account",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "856d61b233f9e6569246742489a40ea31ba8a458066608151b2421eabeea8939",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "every secret has the same reference",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8f38bf7254778f66e7cb366500689cd14e7b498edaa9549174d8e289dd1ef16b",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "every receipt has the same account",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "ed2edf87862d31a68a26ae25d4e6c1115ab2598a371a5d295aeb279ff7ce49d2",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "every receipt has the same amount",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8a8eb79fc5ca11e792a48372173a6eb9bb96c850af841f7720b549cbb6212c48",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "every receipt has the same reference",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "9cea8c67f412ad97d979c12655f8697d676210dca1c959b591584857da043eff",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the match does not share the secret ICN",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8021e0a977aedfaaeaa271b34ff0857fcd96c3b67f06047f4298f9391d3decc4",
+      "failedTest": "is won by the ICN match in fresh games, never by the control or against fresh ICNs"
+    },
+    {
+      "name": "there is no decoy pair",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "d2af540d4c3ef7608619f9eaacdc814cd3493990a999d55ed5e7f677ccc3698c",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the decoy pair uses the secret ICN",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "032326e7661195836fd5daa005e2405663a699ebfbcd0d676f668bae25ffc191",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the two senders are swapped",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "df67652751c1c0a2b3bc1855ee1224f7309489061efc84f2af52f47bf66d2c03",
+      "failedTest": "is won by the ICN match in fresh games, never by the control or against fresh ICNs"
+    },
+    {
+      "name": "every record has the same associated data",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "301d70ee7f6d1cc10169272db45425f089401b5a5437aaf0cafcede810a926ab",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the header names the wrong record",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "456e76393ab32b9c9925fc4d6ef588e841bf29fcfef1217e0821df7032e51b53",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the secret record is a receipt",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "3b355dd9a4d3aab9370618e33a34b690e11a84aed1cf8dac82a2f5a561b4cc43",
+      "failedTest": "deals a new key, new positions, new ICNs and new messages in every game"
+    },
+    {
+      "name": "the tags are cut to 4 bytes",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "8dddd2035ce836b256283a952889ae84e4fc5803353ea67d19d072d967429d0a",
+      "failedTest": "seals the fixture records exactly as RFC 9058 and an independent Magma do"
+    },
+    {
+      "name": "a wrong length is explained as wrong bytes",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "f46c15fe1f243e0fff698e1f43d8ccb5c97f3718f4346716067fc5a18077fe87",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the fixed sender gets the broken sender’s hint",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "af4e3b2776dab9155776171feb2a84cc0bea346bb20204c4a0cb9a69dfbcd34c",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record names the wrong secret position",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "43901a85ca1995bbd46f32dd7d9f84a0aff61da7c26f29fcda34a7aa063fca9b",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    },
+    {
+      "name": "the record shows the secret in place of the answer",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "57688531753ceb992c4b75db01506752a3f4a8e6dc77b7f04408b57aa6e1d1fd",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    },
+    {
+      "name": "the record counts no right bytes",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "b99176997b551df3968c3f0e86d08c2c39860812162b66ffab8e6b9b2ce0a4cf",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    },
+    {
+      "name": "the record always says that the length was right",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "bcf05d94ae3ac5c7d4853bf01a2eacbfe0756e117294cb81409975a1b73d89ac",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    },
+    {
+      "name": "the record always says that every byte was right",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "6a9f279a8a349d30c451542183acff68b260472046a15c62dae5f65087e4364b",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    },
+    {
+      "name": "the secret record counts as its own match",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "3b730fa192e728965900deee7653551ce2968748573e736475abfb6c86d7c2ab",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    },
+    {
+      "name": "the record does not ask the receiver",
+      "file": "src/challenge/reused-icn.ts",
+      "artifactSha256": "57e3889fe96da2f3de12eab4c765b9671f6955aaa49401810093d30eedccc4a0",
+      "failedTest": "records the receiver’s verdict and the reused ICN with the result"
+    }
+  ],
+  "allKilled": true
+}

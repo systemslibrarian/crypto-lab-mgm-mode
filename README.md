@@ -20,6 +20,9 @@ RFC 9058 is an **Independent Submission**, Informational: it documents a nationa
 recommendation. Its real-world use is the GOST cipher suites for TLS 1.3, [RFC 9367](https://www.rfc-editor.org/rfc/rfc9367),
 itself also an Independent Submission.
 
+The page ends with a **Challenge**: you write a short Python program that reads a secret MGM record without the
+key, because its sender used one ICN twice, and the page measures how often it works.
+
 **This is a teaching demo, not production crypto.** The implementations are written to be read, not to resist side
 channels: nothing here is constant-time, keys live in page memory, and the code has not been reviewed.
 
@@ -43,6 +46,39 @@ channels: nothing here is constant-time, keys live in page memory, and the code 
    per key derived from each suite's `C_3` constant: 8,192 for Kuznyechik-L, 128 for Magma-L, 8 and 1 for the S suites.
 6. **Magma's S-box.** GOST 28147-89 defined no S-boxes (RFC 5830: "the standard doesn't define any S-boxes"); Magma
    fixes `id-tc26-gost-28147-param-Z`. Swap two entries and watch the same key and block give a different cipher.
+7. **Challenge.** Write the attack of Exhibit 4 yourself in Python, in the page: find the record that reuses the secret
+   record's ICN and read the secret. A second exercise runs the same program against a sender that never repeats an ICN.
+
+## Challenge: read a record whose sender reused an ICN
+
+Every game makes a new 256-bit key and seals eight records with the lab's own MGM over Magma (full 8-byte tags). Each
+record has its own associated data, `record header: seq=N type=application`. The secret record is
+`Transfer <amount> to account <8 digits>, ref <6 characters>` (44 to 46 bytes, about 73 bits of fresh randomness);
+the seven others are receipts of 64 to 66 bytes whose plaintext you know.
+
+- **What the program receives.** `recover(oracle)` calls `oracle.info()` (free, at most 8 times, no argument). It
+  returns `{"target": i, "records": [...]}`: for each record its `icn`, `associated_data`, `ciphertext` and `tag` as
+  bytes, and `plaintext` as bytes, or `None` for the secret record.
+- **What it returns.** The secret plaintext as `bytes`.
+- **How a game is won.** The answer has exactly the secret's length and every byte is right. It is compared with what
+  the lab's receiver `mgmDecrypt` opens after it verifies the tag. Text, lists and other types stop the run as an
+  error, never a win.
+- **Exercise 1, `shared-icn`** ("Read the secret record" on the page). The broken sender gives the secret record the
+  ICN of one known record; two other known records share a different ICN with each other. MGM's encryption counter
+  starts at `E_K(0 || ICN)`, so the keystream depends on the key and the ICN only (RFC 9058 section 4.1), and
+  `P_secret = C_secret xor C_known xor P_known` over the secret's length.
+- **Exercise 2, `fresh-icn`** ("Test the fixed sender" on the page). Every record has its own ICN, as RFC 9058
+  section 4.1 requires.
+- **Predicted results.** The worked solution wins 10 of 10 games in the first exercise and 0 of 10 in the second. The
+  starter (every byte of its answer is 0) and the control (the solution using a known record under another ICN)
+  win none. A program that XORs with one known record without looking at its ICN wins about 1 game in 7. One that tries
+  all seven and keeps the readable result wins every game in the first exercise and none in the second: it uses the
+  same repeated keystream. Guessing the secret succeeds with probability about 2^-73 per game.
+- **The Python kit** (`python/`, also offered as `mgm-mode-python-kit.zip` on the page) plays the same games with the
+  standard library and `labkit/mgm.py`, a small Magma and MGM for this classroom game only, checked against
+  RFC 8891 A.4 and RFC 9058 A.2. Start with `python3 run_game.py starters/shared_icn.py`; add
+  `--exercise fresh-icn` for the second exercise. `fixtures/reused-icn.json` holds the published vectors and two fixed
+  games made with a third tool (the Magma of the gostcrypto package and a separate MGM script).
 
 ## When to Use It
 
@@ -80,9 +116,10 @@ re-key inside a connection through TLSTREE, more aggressively for Magma than for
 ```
 npm ci
 npm run dev        # http://localhost:5173/crypto-lab-mgm-mode/
-npm test           # unit and known-answer tests
+npm test           # Python kit tests, then unit and known-answer tests
+npm run test:challenge-mutations  # 58 deliberate mistakes in the Challenge's rules, each caught
 npm run test:a11y  # WCAG gate (builds, then serves on port 4659)
-npm run test:e2e   # claims suite
+npm run test:e2e   # claims suite and the Challenge spec
 ```
 
 ## Related Demos
@@ -94,22 +131,31 @@ npm run test:e2e   # claims suite
 
 ## Build & Verify
 
-- **69 unit tests** (Vitest). They cover every example RFC 8891 and RFC 7801 print, including all 31 Magma rounds, the
+- **81 unit tests** (Vitest), 73 for the lab and 8 for the Challenge game. The lab's tests cover every example RFC 8891
+  and RFC 7801 print, including all 31 Magma rounds, the
   Kuznyechik round keys and both `pi` tables. They cover **every intermediate value of all four RFC 9058 Appendix A
   examples** (`src/mgm/vectors.ts`, extracted from the RFC text by `scripts/extract-vectors.mjs`, with the text's
   sha256 recorded). They also cover tamper rejection at every byte, refusal of every forbidden input, the
-  RFC 7836 / RFC 8891 S-box cross-check, and the bound and TLSTREE arithmetic.
-- **44 claims tests** (Playwright, desktop and phone). They re-derive what the page shows by a different route: the
+  RFC 7836 / RFC 8891 S-box cross-check, and the bound and TLSTREE arithmetic. The Challenge's tests cover the fixture,
+  what `info()` discloses, fresh games, each win condition on its own, every explanation, wrong types and limits.
+- **10 Python kit tests** (`unittest`, run first by `npm test`): the published vectors, the fixture games, the solution,
+  the control and the fixed sender, each win condition, wrong types and limits, the page's own sentences, and `run_game.py` as a command.
+- **52 claims tests** (Playwright, desktop and phone). They re-derive what the page shows by a different route: the
   RFC column against the RFC text, the GCM column and every walk step with an independently written GF(2^n)
   multiplier, the bounds from the formula, and records per key from the printed `C_3`. They also cover the negative
   claim's fixture and visibility, retirement and no-op guards, and the `[hidden]` probe.
-- **WCAG 2.1 A/AA gate**, 4 drives (desktop and 380px, dark- and light-preference OS) scanning 24 driven states each with
+- **13 Challenge tests** (Playwright, desktop Chromium, part of `npm run test:e2e`): the panel's place and links, the
+  solution, the starter and the control in real Python, the fixed sender, misuse and errors, shared links, and axe
+  and reflow at three widths.
+- **WCAG 2.1 A/AA gate**, 4 drives (desktop and 380px, dark- and light-preference OS) scanning 26 driven states each with
   axe (violations and incomplete), arithmetic contrast, non-text contrast, reflow, scroller reachability and focus visibility.
 - **Mutation set**: `node scripts/mutations.mjs` replays 10 source mutations and counts a kill only when the owning
   test passed unmutated, the patch applied, the build succeeded with a changed bundle, and the test then failed.
-  10 of 10 are killed.
+  10 of 10 are killed. For the Challenge, `npm run test:challenge-mutations` applies 58 deliberate mistakes to the game's
+  rules one at a time and requires the named unit test to fail each time (`mutation-evidence-challenge.json`).
 
-The deploy workflow runs the unit tests, the build, the WCAG gate and the claims suite, and publishes only if all pass.
+The deploy workflow runs the kit and unit tests, the build, the WCAG gate and the claims suite (with the Challenge
+spec), and publishes only if all pass.
 
 ---
 
