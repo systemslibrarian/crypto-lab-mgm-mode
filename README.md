@@ -150,12 +150,6 @@ npm run test:e2e   # claims suite and the Challenge spec
 The deploy workflow runs the kit and unit tests, the build, the WCAG gate and the claims suite (with the Challenge
 spec), and publishes only if all pass.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -185,3 +179,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
