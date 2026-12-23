@@ -8,6 +8,44 @@
     "note": "The defining mode-of-operation specification for the intermediate-value walkthrough."
   },
   {
+    "label": "Security analysis of MGM",
+    "citation": "L. Akhmetzyanova, E. Alekseev, G. Karpunin, V. Nozdrunov. Security of Multilinear Galois Mode (MGM). IACR Cryptology ePrint Archive, Report 2019/123, 2019.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2019/123",
+    "linkLabel": "IACR ePrint 2019/123",
+    "noDoiReason": "OpenAlex (W2928451547) lists this paper only as an IACR ePrint report, with no DOI; the ePrint version that the Master Catalog row records is linked.",
+    "catalogId": "CL10125",
+    "checkedUtc": "2026-12-23",
+    "note": "The security analysis of MGM itself, cited by RFC 9058 as [SEC-MGM] for the mode's security bounds: the source of the confidentiality bound 3(s + 4q)^2 / 2^n that Exhibit 5 evaluates for a 64-bit and a 128-bit block."
+  },
+  {
+    "label": "Original GCM analysis",
+    "citation": "D. A. McGrew, J. Viega. The Security and Performance of the Galois/Counter Mode (GCM) of Operation. Progress in Cryptology – INDOCRYPT 2004, Springer, 2004.",
+    "doi": "10.1007/978-3-540-30556-9_27",
+    "catalogId": "EP2004-0193",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses GCM, which authenticates with universal hashing built on multiplication in a binary finite field, and shows it secure in the standard model of concrete security: the GCM side of Exhibit 2, where every block is weighted by a power of one hash subkey H instead of MGM's distinct H_i."
+  },
+  {
+    "label": "Nonce reuse in deployed AES-GCM",
+    "citation": "H. Böck, A. Zauner, S. Devlin, J. Somorovsky, P. Jovanovic. Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS. USENIX Workshop on Offensive Technologies (WOOT), 2016.",
+    "doi": null,
+    "officialSource": "https://eprint.iacr.org/2016/475",
+    "linkLabel": "IACR ePrint 2016/475",
+    "noDoiReason": "The USENIX WOOT 2016 paper has no DOI; OpenAlex (W2488274487) lists only a later Zenodo deposit DOI, so the IACR ePrint version that the Master Catalog row records is linked.",
+    "catalogId": "CL230",
+    "checkedUtc": "2026-12-23",
+    "note": "An Internet-wide scan finds 184 HTTPS servers that repeat AES-GCM nonces, which fully breaks the authenticity of their connections: real senders making the mistake of Exhibit 4 and the Challenge; for GCM the result is a forgery, where this lab's nonce-reuse exhibit shows MGM's keystream leak and no forgery."
+  },
+  {
+    "label": "Birthday-bound attacks on 64-bit block ciphers (Sweet32)",
+    "citation": "K. Bhargavan, G. Leurent. On the Practical (In-)Security of 64-bit Block Ciphers: Collision Attacks on HTTP over TLS and OpenVPN. ACM Conference on Computer and Communications Security (CCS), 2016.",
+    "doi": "10.1145/2976749.2978423",
+    "catalogId": "EP2016-0798",
+    "checkedUtc": "2026-12-23",
+    "note": "Turns the birthday bound of a 64-bit block, about 2^32 blocks, into practical attacks on 3DES in HTTPS and Blowfish in OpenVPN after about 785 GB of captured traffic: why Exhibit 5 gives a 64-bit block such as Magma's a far shorter key life than Kuznyechik's 128-bit block."
+  },
+  {
     "citation": "V. Dolmatov (ed.), D. Baryshkov. GOST R 34.12-2015: Block Cipher \"Magma\". RFC 8891, 2020.",
     "doi": "10.17487/RFC8891",
     "catalogId": null,
@@ -30,5 +68,13 @@
     "note": "The 128-bit block cipher used by the MGM profile.",
     "checkedUtc": "2026-12-21",
     "citation": "V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher \"Kuznyechik\". RFC 7801, 2016."
+  },
+  {
+    "label": "Hidden structure of Kuznyechik's S-box",
+    "citation": "A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016.",
+    "doi": "10.1007/978-3-662-49890-3_15",
+    "catalogId": "CL9797",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers a hidden structure in the 8-bit S-box that Kuznyechik shares with Streebog, whose design rationale was never published, and finds that one of its small 4-bit S-boxes has a probability-1 differential: the pi table that the lab's Kuznyechik implements and tests."
   }
 ]

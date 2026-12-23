@@ -59,6 +59,59 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc7801",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7801"
+    },
+    {
+      "doi": "10.1007/978-3-540-30556-9_27",
+      "title": "The Security and Performance of the Galois/Counter Mode (GCM) of Operation",
+      "authors": [
+        "David A. McGrew",
+        "John Viega"
+      ],
+      "year": 2004,
+      "venue": "Progress in Cryptology – INDOCRYPT 2004",
+      "publisher": "Springer",
+      "pages": "343-355",
+      "catalogId": "EP2004-0193",
+      "catalogTitle": "The Security and Performance of the Galois/Counter Mode of Operation (Full Version)",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30556-9_27",
+      "abstractSource": "https://api.openalex.org/works/W2395981168",
+      "citation": "D. A. McGrew, J. Viega. The Security and Performance of the Galois/Counter Mode (GCM) of Operation. Progress in Cryptology – INDOCRYPT 2004, Springer, 2004.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/2976749.2978423",
+      "title": "On the Practical (In-)Security of 64-bit Block Ciphers: Collision Attacks on HTTP over TLS and OpenVPN",
+      "authors": [
+        "Karthikeyan Bhargavan",
+        "Gaëtan Leurent"
+      ],
+      "year": 2016,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "ACM",
+      "pages": "456-467",
+      "catalogId": "EP2016-0798",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978423",
+      "citation": "K. Bhargavan, G. Leurent. On the Practical (In-)Security of 64-bit Block Ciphers: Collision Attacks on HTTP over TLS and OpenVPN. ACM Conference on Computer and Communications Security (CCS), 2016.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-662-49890-3_15",
+      "title": "Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1",
+      "authors": [
+        "Alex Biryukov",
+        "Léo Perrin",
+        "Aleksei Udovenko"
+      ],
+      "year": 2016,
+      "venue": "Advances in Cryptology – EUROCRYPT 2016",
+      "publisher": "Springer",
+      "pages": "372-402",
+      "catalogId": "CL9797",
+      "catalogTitle": "Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1 (Full Version)",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49890-3_15",
+      "abstractSource": "https://api.openalex.org/works/W2490337235",
+      "citation": "A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

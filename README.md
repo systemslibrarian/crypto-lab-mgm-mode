@@ -122,13 +122,6 @@ npm run test:a11y  # WCAG gate (builds, then serves on port 4659)
 npm run test:e2e   # claims suite and the Challenge spec
 ```
 
-## Related Demos
-
-- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) — Kuznyechik beside AES, Camellia, ARIA and SM4.
-- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/) — the Feistel network and the 64-bit birthday bound (Sweet32).
-- [Sleeve Check](https://systemslibrarian.github.io/crypto-lab-sleeve-check/) — where Kuznyechik's S-box came from.
-- [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) — the birthday bound in the nonce space.
-
 ## Build & Verify
 
 - **81 unit tests** (Vitest), 73 for the lab and 8 for the Challenge game. The lab's tests cover every example RFC 8891
@@ -167,10 +160,28 @@ spec), and publishes only if all pass.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **MGM specification.** S. Smyshlyaev (ed.), V. Nozdrunov, V. Shishkin, E. Griboedova. Multilinear Galois Mode (MGM). RFC 9058, 2021. [doi:10.17487/RFC9058](https://doi.org/10.17487/RFC9058). The defining mode-of-operation specification for the intermediate-value walkthrough.
+- **Security analysis of MGM.** L. Akhmetzyanova, E. Alekseev, G. Karpunin, V. Nozdrunov. Security of Multilinear Galois Mode (MGM). IACR Cryptology ePrint Archive, Report 2019/123, 2019. [IACR ePrint 2019/123](https://eprint.iacr.org/2019/123). The security analysis of MGM itself, cited by RFC 9058 as [SEC-MGM] for the mode's security bounds: the source of the confidentiality bound 3(s + 4q)^2 / 2^n that Exhibit 5 evaluates for a 64-bit and a 128-bit block.
+- **Original GCM analysis.** D. A. McGrew, J. Viega. The Security and Performance of the Galois/Counter Mode (GCM) of Operation. Progress in Cryptology – INDOCRYPT 2004, Springer, 2004. [doi:10.1007/978-3-540-30556-9_27](https://doi.org/10.1007/978-3-540-30556-9_27). Analyses GCM, which authenticates with universal hashing built on multiplication in a binary finite field, and shows it secure in the standard model of concrete security: the GCM side of Exhibit 2, where every block is weighted by a power of one hash subkey H instead of MGM's distinct H_i.
+- **Nonce reuse in deployed AES-GCM.** H. Böck, A. Zauner, S. Devlin, J. Somorovsky, P. Jovanovic. Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS. USENIX Workshop on Offensive Technologies (WOOT), 2016. [IACR ePrint 2016/475](https://eprint.iacr.org/2016/475). An Internet-wide scan finds 184 HTTPS servers that repeat AES-GCM nonces, which fully breaks the authenticity of their connections: real senders making the mistake of Exhibit 4 and the Challenge; for GCM the result is a forgery, where this lab's nonce-reuse exhibit shows MGM's keystream leak and no forgery.
+- **Birthday-bound attacks on 64-bit block ciphers (Sweet32).** K. Bhargavan, G. Leurent. On the Practical (In-)Security of 64-bit Block Ciphers: Collision Attacks on HTTP over TLS and OpenVPN. ACM Conference on Computer and Communications Security (CCS), 2016. [doi:10.1145/2976749.2978423](https://doi.org/10.1145/2976749.2978423). Turns the birthday bound of a 64-bit block, about 2^32 blocks, into practical attacks on 3DES in HTTPS and Blowfish in OpenVPN after about 785 GB of captured traffic: why Exhibit 5 gives a 64-bit block such as Magma's a far shorter key life than Kuznyechik's 128-bit block.
 - **Magma block cipher.** V. Dolmatov (ed.), D. Baryshkov. GOST R 34.12-2015: Block Cipher "Magma". RFC 8891, 2020. [doi:10.17487/RFC8891](https://doi.org/10.17487/RFC8891). The 64-bit block cipher used by the MGM profile.
 - **Kuznyechik block cipher.** V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher "Kuznyechik". RFC 7801, 2016. [doi:10.17487/RFC7801](https://doi.org/10.17487/RFC7801). The 128-bit block cipher used by the MGM profile.
+- **Hidden structure of Kuznyechik's S-box.** A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016. [doi:10.1007/978-3-662-49890-3_15](https://doi.org/10.1007/978-3-662-49890-3_15). Recovers a hidden structure in the 8-bit S-box that Kuznyechik shares with Streebog, whose design rationale was never published, and finds that one of its small 4-bit S-boxes has a probability-1 differential: the pi table that the lab's Kuznyechik implements and tests.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
+- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/)
+- [Sleeve Check](https://systemslibrarian.github.io/crypto-lab-sleeve-check/)
+- [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
+
+<!-- END GENERATED RELATED DEMOS -->
