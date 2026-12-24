@@ -131,7 +131,7 @@ npm run test:e2e   # claims suite and the Challenge spec
   sha256 recorded). They also cover tamper rejection at every byte, refusal of every forbidden input, the
   RFC 7836 / RFC 8891 S-box cross-check, and the bound and TLSTREE arithmetic. The Challenge's tests cover the fixture,
   what `info()` discloses, fresh games, each win condition on its own, every explanation, wrong types and limits.
-- **10 Python kit tests** (`unittest`, run first by `npm test`): the published vectors, the fixture games, the solution,
+- **17 Python kit tests** (`unittest`, run first by `npm test`): the published vectors, the fixture games, the solution,
   the control and the fixed sender, each win condition, wrong types and limits, the page's own sentences, and `run_game.py` as a command.
 - **52 claims tests** (Playwright, desktop and phone). They re-derive what the page shows by a different route: the
   RFC column against the RFC text, the GCM column and every walk step with an independently written GF(2^n)
